@@ -1,0 +1,39 @@
+{
+  "channel": "dev",
+  "generatedAt": "2026-12-06T07:33:25Z",
+  "version": "2.4.4.2",
+  "versionCode": 100002,
+  "tag": "dev",
+  "notes": "dev build 2 · a38b118b\narm64-v8a, armeabi-v7a, universal, x86, x86_64",
+  "files": {
+    "arm64-v8a": "v3ray_2.4.4.2_arm64-v8a.apk",
+    "armeabi-v7a": "v3ray_2.4.4.2_armeabi-v7a.apk",
+    "universal": "v3ray_2.4.4.2_universal.apk",
+    "x86": "v3ray_2.4.4.2_x86.apk",
+    "x86_64": "v3ray_2.4.4.2_x86_64.apk"
+  },
+  "versionCodes": {
+    "arm64-v8a": 4100002,
+    "armeabi-v7a": 4100002,
+    "universal": 4100002,
+    "x86": 4100002,
+    "x86_64": 4100002
+  },
+  "sources": [
+    {
+      "channel": "imagebed",
+      "base": "https://cloudflare-imgbed-erh.pages.dev/file/v3ray"
+    },
+    {
+      "channel": "github",
+      "base": "https://github.com/5u5han9/v3ray-dock/releases/download/dev"
+    }
+  ],
+  "sha256": {
+    "v3ray_2.4.4.2_arm64-v8a.apk": "9f1e08857605410c75526ea68f5cb42760552d62469f17fc3dd61f88b1e7604f",
+    "v3ray_2.4.4.2_armeabi-v7a.apk": "8c12cf04cdbf880dd1bf73ab453550c9bb8f2b94aa771ae68f34986bb49d462e",
+    "v3ray_2.4.4.2_universal.apk": "3b37370e620f38d6f3c477f8154008929cce3359a3fd4685598228979006ecd4",
+    "v3ray_2.4.4.2_x86.apk": "be79d5c785cecf81e40f7717e1b0f9953c7763661a85547077eec53c41290139",
+    "v3ray_2.4.4.2_x86_64.apk": "c80b258edd795564f95d518f1a526d7d85178c7b98e2cf533ade73da65ea06b8"
+  }
+}
