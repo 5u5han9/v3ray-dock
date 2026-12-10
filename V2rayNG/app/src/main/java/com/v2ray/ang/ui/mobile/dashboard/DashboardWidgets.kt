@@ -723,7 +723,7 @@ private fun StartToggle(
                 .alpha(if (enabled) 1f else 0.55f)
                 .drawBackdrop(
                     backdrop = glassBackdrop,
-                    shape = { CircleShape() },
+                    shape = { CircleShape },
                     effects = {
                         vibrancy()
                         blur(2f.dp.toPx())
