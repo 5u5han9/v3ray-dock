@@ -66,7 +66,6 @@ import androidx.compose.ui.geometry.lerp as lerpOffset
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
@@ -121,12 +120,6 @@ import com.v2ray.ang.ui.mobile.compose.topologyEdgeCycleMillis
 import com.v2ray.ang.ui.mobile.compose.colorFabActive
 import com.v2ray.ang.ui.mobile.compose.colorPing
 import com.v2ray.ang.ui.mobile.compose.colorPingRed
-import com.v2ray.ang.ui.mobile.compose.glass.LocalGlassBackdrop
-import com.kyant.backdrop.drawBackdrop
-import com.kyant.backdrop.effects.blur
-import com.kyant.backdrop.effects.vibrancy
-import com.kyant.backdrop.highlight.Highlight
-import com.kyant.backdrop.shadow.Shadow
 import java.util.Locale
 
 /** Everything a card needs to draw itself, sampled once per tick. */
@@ -706,115 +699,76 @@ private fun StartToggle(
             maskFilter = BlurMaskFilter(shadowBlur, BlurMaskFilter.Blur.NORMAL)
         }
     }
-    val glassBackdrop = LocalGlassBackdrop.current
-    if (glassBackdrop != null) {
-        // Glass branch: a frosted circle samples the page behind the button, and the original
-        // cookie morph is drawn on top of it unchanged. The glass uses a plain CircleShape — the
-        // backdrop library's render pipeline is only proven for its own corner/rounded shapes, and a
-        // per-frame custom outline made RenderThread recurse until the native stack overflowed.
-        val progress = morph.value
-        Box(
-            modifier = Modifier
-                .size(START_BUTTON_SIZE)
-                .graphicsLayer {
-                    scaleX = pressScale
-                    scaleY = pressScale
-                }
-                .alpha(if (enabled) 1f else 0.55f)
-                .drawBackdrop(
-                    backdrop = glassBackdrop,
-                    shape = { CircleShape },
-                    effects = {
-                        vibrancy()
-                        blur(2f.dp.toPx())
-                    },
-                    highlight = { Highlight.Default },
-                    shadow = { Shadow(color = shadow) },
-                    onDrawSurface = {
-                        drawRect(fill, blendMode = BlendMode.Hue)
-                        drawRect(fill.copy(alpha = 0.75f))
-                    }
-                )
-                .clickable(
-                    interactionSource = interaction,
-                    indication = null,
-                    enabled = enabled,
-                    onClickLabel = stringResource(
-                        if (isRunning) R.string.acc_stop else R.string.acc_start
-                    ),
-                    onClick = onToggle
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            // The cookie outline and its rotation stay exactly as the non-glass path draws them;
-            // they ride on top of the frosted disc instead of shaping it.
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                START_COOKIE.into(
-                    out = outline,
-                    progress = progress,
-                    size = size,
-                    depth = 0.08f,
-                    radiusFraction = 0.5f
-                )
-                scopeRotate(degrees = 360f / START_LOBES * progress, pivot = center) {
-                    drawPath(outline, color = fill)
-                }
+    val progress = morph.value
+    Box(
+        modifier = Modifier
+            .size(START_BUTTON_SIZE)
+            .graphicsLayer {
+                scaleX = pressScale
+                scaleY = pressScale
             }
-            PlayPauseGlyph(
+            .alpha(if (enabled) 1f else 0.55f)
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                enabled = enabled,
+                onClickLabel = stringResource(
+                    if (isRunning) R.string.acc_stop else R.string.acc_start
+                ),
+                onClick = onToggle
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            START_COOKIE.into(
+                out = outline,
                 progress = progress,
-                color = ink,
-                modifier = Modifier.size(START_GLYPH_SIZE)
+                size = size,
+                depth = 0.08f,
+                radiusFraction = 0.5f
             )
-        }
-    } else {
-        Box(
-            modifier = Modifier
-                .size(START_BUTTON_SIZE)
-                .graphicsLayer {
-                    scaleX = pressScale
-                    scaleY = pressScale
-                }
-                .alpha(if (enabled) 1f else 0.55f)
-                .clickable(
-                    interactionSource = interaction,
-                    indication = null,
-                    enabled = enabled,
-                    onClickLabel = stringResource(
-                        if (isRunning) R.string.acc_stop else R.string.acc_start
-                    ),
-                    onClick = onToggle
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                val progress = morph.value
-                START_COOKIE.into(
-                    out = outline,
-                    progress = progress,
-                    size = size,
-                    depth = 0.08f,
-                    radiusFraction = 0.5f
-                )
-                if (enabled) {
-                    // A CSS-style soft shadow needs a blur, which only the framework paint carries.
-                    shadowPaint.color = shadow.toArgb()
-                    drawContext.canvas.nativeCanvas.apply {
-                        save()
-                        translate(0f, shadowShift)
-                        drawPath(outline.asAndroidPath(), shadowPaint)
-                        restore()
-                    }
-                }
-                scopeRotate(degrees = 360f / START_LOBES * progress, pivot = center) {
-                    drawPath(outline, color = fill)
+            if (enabled) {
+                shadowPaint.color = shadow.toArgb()
+                drawContext.canvas.nativeCanvas.apply {
+                    save()
+                    translate(0f, shadowShift)
+                    drawPath(outline.asAndroidPath(), shadowPaint)
+                    restore()
                 }
             }
-            PlayPauseGlyph(
-                progress = morph.value,
-                color = ink,
-                modifier = Modifier.size(START_GLYPH_SIZE)
-            )
+            scopeRotate(degrees = 360f / START_LOBES * progress, pivot = center) {
+                // The cookie keeps its orange body, and the glass is painted on top of it as a
+                // translucent sheen: a top-lit highlight, a soft inner rim and a specular arc. This
+                // reproduces the liquid-glass read without sampling the backdrop, which would make
+                // the button sample a layer that contains the button itself and overflow the
+                // RenderThread's native stack.
+                drawPath(outline, color = fill)
+
+                val highlightHeight = size.height * 0.46f
+                drawPath(
+                    path = outline,
+                    brush = Brush.verticalGradient(
+                        colors = listOf(
+                            Color.White.copy(alpha = 0.34f),
+                            Color.White.copy(alpha = 0.06f),
+                            Color.Transparent
+                        ),
+                        startY = 0f,
+                        endY = highlightHeight
+                    )
+                )
+                drawPath(
+                    path = outline,
+                    color = Color.White.copy(alpha = 0.16f),
+                    style = Stroke(width = 1.2.dp.toPx())
+                )
+            }
         }
+        PlayPauseGlyph(
+            progress = progress,
+            color = ink,
+            modifier = Modifier.size(START_GLYPH_SIZE)
+        )
     }
 }
 

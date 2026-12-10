@@ -34,7 +34,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -75,7 +74,6 @@ import com.v2ray.ang.ui.mobile.compose.QRCodeDialog
 import com.v2ray.ang.ui.mobile.compose.SelectListDialog
 import com.v2ray.ang.ui.mobile.compose.TabAnimation
 import com.v2ray.ang.ui.mobile.compose.ThemeManager
-import com.v2ray.ang.ui.mobile.compose.glass.LocalGlassBackdrop
 import com.v2ray.ang.ui.mobile.dashboard.DashboardScreen
 import com.v2ray.ang.ui.mobile.main.MainAction
 import com.v2ray.ang.ui.mobile.main.TestMode
@@ -571,12 +569,6 @@ fun MainScreen(
         val layoutDirection = LocalLayoutDirection.current
         val navBarHeight = with(LocalDensity.current) { navBarHeightPx.toDp() }
 
-        // The recorded page layer is offered to the whole content so a glass button can sample it
-        // without the host threading it through every screen. Null when glass is off, so a consumer
-        // falls back to its flat fill.
-        CompositionLocalProvider(
-            LocalGlassBackdrop provides backdrop.takeIf { glassActive }
-        ) {
         Box(
             Modifier
                 .fillMaxSize()
@@ -897,7 +889,6 @@ fun MainScreen(
                     )
                 }
             }
-        }
         }
     }
 }
