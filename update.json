@@ -1,17 +1,17 @@
 {
   "channel": "dev",
-  "generatedAt": "2026-12-10T14:00:01Z",
-  "version": "2.4.4.8",
-  "versionCode": 100008,
+  "generatedAt": "2026-12-10T14:48:58Z",
+  "version": "2.4.4.10",
+  "versionCode": 100010,
   "tag": "dev",
-  "notes": "dev build 8 · cb005995\narm64-v8a, armeabi-v7a",
+  "notes": "dev build 10 · 8e4910df\narm64-v8a, armeabi-v7a",
   "files": {
-    "arm64-v8a": "v3ray_2.4.4.8_arm64-v8a.apk",
-    "armeabi-v7a": "v3ray_2.4.4.8_armeabi-v7a.apk"
+    "arm64-v8a": "v3ray_2.4.4.10_arm64-v8a.apk",
+    "armeabi-v7a": "v3ray_2.4.4.10_armeabi-v7a.apk"
   },
   "versionCodes": {
-    "arm64-v8a": 4100008,
-    "armeabi-v7a": 4100008
+    "arm64-v8a": 4100010,
+    "armeabi-v7a": 4100010
   },
   "sources": [
     {
@@ -24,15 +24,15 @@
     }
   ],
   "sha256": {
-    "v3ray_2.4.4.8_arm64-v8a.apk": "11900ef3d52f489e3116548d6d7c15fc09249e30f3070504ae43cbf79ac71383",
-    "v3ray_2.4.4.8_armeabi-v7a.apk": "71f7b698e8987c6f2e336f082ae6afb3465aec87860b9d6a86e0759e533e2b78"
+    "v3ray_2.4.4.10_arm64-v8a.apk": "ad599ff64f8724690defaa2a1b3ac01eec4ec1a1f580d778063ac945581d376a",
+    "v3ray_2.4.4.10_armeabi-v7a.apk": "43facd497f725ef9c72e432136a4d527e3da06899ef1a9834fd3e5aeedc251f5"
   },
   "history": [
     {
-      "version_name": "2.4.4.8",
-      "build_number": 8,
-      "published_at": "2026-12-10T14:00:01Z",
-      "notes": "- fix(glass): drop lens() from the start button, it throws on a non-corner shape\n- feat(glass): refract the home start button as liquid glass\n- fix(nodes): 修复透传点双逗号\n- fix(nodes): 补齐透传点缺的逗号\n- feat: opt into predictive back with a settings toggle\n- feat(nodes): 纯净度显示改短为纯x，地址/协议类型可自选显示"
+      "version_name": "2.4.4.10",
+      "build_number": 10,
+      "published_at": "2026-12-10T14:48:58Z",
+      "notes": "- fix(glass): CircleShape is a val, not a class — drop the call parens\n- fix(glass): sample the start button through CircleShape, not a custom outline\n- fix(glass): drop lens() from the start button, it throws on a non-corner shape\n- feat(glass): refract the home start button as liquid glass\n- fix(nodes): 修复透传点双逗号\n- fix(nodes): 补齐透传点缺的逗号"
     }
   ]
 }
