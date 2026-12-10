@@ -127,7 +127,6 @@ import com.v2ray.ang.ui.mobile.compose.colorPingRed
 import com.v2ray.ang.ui.mobile.compose.glass.LocalGlassBackdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
-import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.highlight.Highlight
 import com.kyant.backdrop.shadow.Shadow
@@ -762,9 +761,11 @@ private fun StartToggle(
                         )
                     },
                     effects = {
+                        // No lens(): it throws for a non-corner shape, and a cookie outline is
+                        // neither RoundedRectangularShape nor CornerBasedShape. Vibrancy and blur
+                        // carry the frosted look on their own.
                         vibrancy()
                         blur(2f.dp.toPx())
-                        lens(12f.dp.toPx(), 24f.dp.toPx())
                     },
                     highlight = { Highlight.Default },
                     shadow = { Shadow(color = shadow) },
