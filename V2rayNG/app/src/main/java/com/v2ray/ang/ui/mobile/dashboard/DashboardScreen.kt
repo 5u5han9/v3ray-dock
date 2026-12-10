@@ -57,7 +57,9 @@ import com.v2ray.ang.handler.SettingsManager
 import com.v2ray.ang.handler.SpeedtestManager
 import com.v2ray.ang.ui.mobile.LogcatActivity
 import com.v2ray.ang.ui.mobile.compose.AppPolicyRouteNode
+import com.v2ray.ang.ui.mobile.compose.LocalDarkTheme
 import com.v2ray.ang.ui.mobile.compose.buildAppPolicyRouteNodes
+import com.v2ray.ang.ui.mobile.compose.glass.paintedGlassDisc
 import com.v2ray.ang.ui.mobile.compose.reorderableDragHandle
 import com.v2ray.ang.ui.mobile.main.MainAction
 import com.v2ray.ang.ui.mobile.main.MainStatus
@@ -291,12 +293,14 @@ internal fun DashboardScreen(
                 },
                 actions = {
                     // FlClash puts editing behind a round pencil button and swaps it for a check.
+                    // The disc is painted glass rather than a flat fill: a control inside the layer
+                    // the dock records cannot sample that backdrop without recursing.
                     Box(
                         modifier = Modifier
                             .padding(end = 12.dp)
                             .size(40.dp)
                             .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                            .paintedGlassDisc(isDark = LocalDarkTheme.current),
                         contentAlignment = Alignment.Center
                     ) {
                         IconButton(onClick = { editing = !editing }) {

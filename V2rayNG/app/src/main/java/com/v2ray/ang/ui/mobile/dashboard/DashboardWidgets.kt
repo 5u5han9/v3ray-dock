@@ -738,29 +738,41 @@ private fun StartToggle(
             }
             scopeRotate(degrees = 360f / START_LOBES * progress, pivot = center) {
                 // The cookie keeps its orange body, and the glass is painted on top of it as a
-                // translucent sheen: a top-lit highlight, a soft inner rim and a specular arc. This
+                // translucent sheen: a top-lit highlight, a bottom bounce and a bright rim. This
                 // reproduces the liquid-glass read without sampling the backdrop, which would make
                 // the button sample a layer that contains the button itself and overflow the
                 // RenderThread's native stack.
                 drawPath(outline, color = fill)
 
-                val highlightHeight = size.height * 0.46f
+                // Top light: the strongest part of the glass read, so it carries most of the effect.
                 drawPath(
                     path = outline,
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            Color.White.copy(alpha = 0.34f),
-                            Color.White.copy(alpha = 0.06f),
+                            Color.White.copy(alpha = 0.62f),
+                            Color.White.copy(alpha = 0.20f),
                             Color.Transparent
                         ),
                         startY = 0f,
-                        endY = highlightHeight
+                        endY = size.height * 0.62f
+                    )
+                )
+                // Bottom bounce: light wraps around the lower rim the way it does on a real bead.
+                drawPath(
+                    path = outline,
+                    brush = Brush.verticalGradient(
+                        colors = listOf(
+                            Color.Transparent,
+                            Color.White.copy(alpha = 0.26f)
+                        ),
+                        startY = size.height * 0.66f,
+                        endY = size.height
                     )
                 )
                 drawPath(
                     path = outline,
-                    color = Color.White.copy(alpha = 0.16f),
-                    style = Stroke(width = 1.2.dp.toPx())
+                    color = Color.White.copy(alpha = 0.55f),
+                    style = Stroke(width = 1.6.dp.toPx())
                 )
             }
         }
