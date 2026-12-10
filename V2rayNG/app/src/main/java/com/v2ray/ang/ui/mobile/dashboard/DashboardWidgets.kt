@@ -69,9 +69,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.compositeOver
@@ -92,7 +90,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -367,31 +364,6 @@ private class CookieTable(lobes: Int, samplesPerLobe: Int) {
             if (index == 0) out.moveTo(x, y) else out.lineTo(x, y)
         }
         out.close()
-    }
-}
-
-/**
- * A [Shape] that renders a [CookieTable] outline at a given morph [progress].
- *
- * The glass branch of the start button samples the page backdrop through this shape, so the button
- * reads as a piece of glass shaped like the running cookie rather than a flat orange disc. A fresh
- * instance is handed to the backdrop modifier every frame while the morph runs; the shape is an
- * immutable value object, so a new instance is the signal that the outline changed.
- */
-private class CookieShape(
-    private val table: CookieTable,
-    private val progress: Float,
-    private val depth: Float,
-    private val radiusFraction: Float,
-) : Shape {
-    override fun createOutline(
-        size: Size,
-        layoutDirection: LayoutDirection,
-        density: Density,
-    ): Outline {
-        val path = Path()
-        table.into(path, progress, size, depth, radiusFraction)
-        return Outline.Generic(path)
     }
 }
 
@@ -736,10 +708,10 @@ private fun StartToggle(
     }
     val glassBackdrop = LocalGlassBackdrop.current
     if (glassBackdrop != null) {
-        // Glass branch: the button samples the page backdrop through the running-cookie shape, so it
-        // reads as a piece of glass shaped like the button instead of a flat orange disc. The morph
-        // still drives the lobe depth through a fresh [CookieShape] every frame; the glyph below is
-        // unchanged and draws on top of the glass.
+        // Glass branch: a frosted circle samples the page behind the button, and the original
+        // cookie morph is drawn on top of it unchanged. The glass uses a plain CircleShape — the
+        // backdrop library's render pipeline is only proven for its own corner/rounded shapes, and a
+        // per-frame custom outline made RenderThread recurse until the native stack overflowed.
         val progress = morph.value
         Box(
             modifier = Modifier
@@ -747,23 +719,12 @@ private fun StartToggle(
                 .graphicsLayer {
                     scaleX = pressScale
                     scaleY = pressScale
-                    rotationZ = 360f / START_LOBES * progress
                 }
                 .alpha(if (enabled) 1f else 0.55f)
                 .drawBackdrop(
                     backdrop = glassBackdrop,
-                    shape = {
-                        CookieShape(
-                            table = START_COOKIE,
-                            progress = progress,
-                            depth = 0.08f,
-                            radiusFraction = 0.5f
-                        )
-                    },
+                    shape = { CircleShape() },
                     effects = {
-                        // No lens(): it throws for a non-corner shape, and a cookie outline is
-                        // neither RoundedRectangularShape nor CornerBasedShape. Vibrancy and blur
-                        // carry the frosted look on their own.
                         vibrancy()
                         blur(2f.dp.toPx())
                     },
@@ -785,6 +746,20 @@ private fun StartToggle(
                 ),
             contentAlignment = Alignment.Center
         ) {
+            // The cookie outline and its rotation stay exactly as the non-glass path draws them;
+            // they ride on top of the frosted disc instead of shaping it.
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                START_COOKIE.into(
+                    out = outline,
+                    progress = progress,
+                    size = size,
+                    depth = 0.08f,
+                    radiusFraction = 0.5f
+                )
+                scopeRotate(degrees = 360f / START_LOBES * progress, pivot = center) {
+                    drawPath(outline, color = fill)
+                }
+            }
             PlayPauseGlyph(
                 progress = progress,
                 color = ink,
