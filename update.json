@@ -1,17 +1,17 @@
 {
   "channel": "dev",
-  "generatedAt": "2026-12-10T13:38:56Z",
-  "version": "2.4.4.7",
-  "versionCode": 100007,
+  "generatedAt": "2026-12-10T14:00:01Z",
+  "version": "2.4.4.8",
+  "versionCode": 100008,
   "tag": "dev",
-  "notes": "dev build 7 · d34eb037\narm64-v8a, armeabi-v7a",
+  "notes": "dev build 8 · cb005995\narm64-v8a, armeabi-v7a",
   "files": {
-    "arm64-v8a": "v3ray_2.4.4.7_arm64-v8a.apk",
-    "armeabi-v7a": "v3ray_2.4.4.7_armeabi-v7a.apk"
+    "arm64-v8a": "v3ray_2.4.4.8_arm64-v8a.apk",
+    "armeabi-v7a": "v3ray_2.4.4.8_armeabi-v7a.apk"
   },
   "versionCodes": {
-    "arm64-v8a": 4100007,
-    "armeabi-v7a": 4100007
+    "arm64-v8a": 4100008,
+    "armeabi-v7a": 4100008
   },
   "sources": [
     {
@@ -24,15 +24,15 @@
     }
   ],
   "sha256": {
-    "v3ray_2.4.4.7_arm64-v8a.apk": "cded1f922cc88d4d00c71cd5ff8e9b0abf8e859179dce1ae4fc8a147970c9f4d",
-    "v3ray_2.4.4.7_armeabi-v7a.apk": "7ad9893e471e7d1e4e8db593b81f4058154f854ce759aa5da9d1935beb7a1393"
+    "v3ray_2.4.4.8_arm64-v8a.apk": "11900ef3d52f489e3116548d6d7c15fc09249e30f3070504ae43cbf79ac71383",
+    "v3ray_2.4.4.8_armeabi-v7a.apk": "71f7b698e8987c6f2e336f082ae6afb3465aec87860b9d6a86e0759e533e2b78"
   },
   "history": [
     {
-      "version_name": "2.4.4.7",
-      "build_number": 7,
-      "published_at": "2026-12-10T13:38:56Z",
-      "notes": "- feat(glass): refract the home start button as liquid glass\n- fix(nodes): 修复透传点双逗号\n- fix(nodes): 补齐透传点缺的逗号\n- feat: opt into predictive back with a settings toggle\n- feat(nodes): 纯净度显示改短为纯x，地址/协议类型可自选显示\n- fix(per-app): 学习库参与去重，失败不留痕，整行可切换"
+      "version_name": "2.4.4.8",
+      "build_number": 8,
+      "published_at": "2026-12-10T14:00:01Z",
+      "notes": "- fix(glass): drop lens() from the start button, it throws on a non-corner shape\n- feat(glass): refract the home start button as liquid glass\n- fix(nodes): 修复透传点双逗号\n- fix(nodes): 补齐透传点缺的逗号\n- feat: opt into predictive back with a settings toggle\n- feat(nodes): 纯净度显示改短为纯x，地址/协议类型可自选显示"
     }
   ]
 }
