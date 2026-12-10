@@ -1,17 +1,17 @@
 {
   "channel": "dev",
-  "generatedAt": "2026-12-10T14:48:58Z",
-  "version": "2.4.4.10",
-  "versionCode": 100010,
+  "generatedAt": "2026-12-10T15:21:10Z",
+  "version": "2.4.4.11",
+  "versionCode": 100011,
   "tag": "dev",
-  "notes": "dev build 10 · 8e4910df\narm64-v8a, armeabi-v7a",
+  "notes": "dev build 11 · adbc18e7\narm64-v8a, armeabi-v7a",
   "files": {
-    "arm64-v8a": "v3ray_2.4.4.10_arm64-v8a.apk",
-    "armeabi-v7a": "v3ray_2.4.4.10_armeabi-v7a.apk"
+    "arm64-v8a": "v3ray_2.4.4.11_arm64-v8a.apk",
+    "armeabi-v7a": "v3ray_2.4.4.11_armeabi-v7a.apk"
   },
   "versionCodes": {
-    "arm64-v8a": 4100010,
-    "armeabi-v7a": 4100010
+    "arm64-v8a": 4100011,
+    "armeabi-v7a": 4100011
   },
   "sources": [
     {
@@ -24,15 +24,15 @@
     }
   ],
   "sha256": {
-    "v3ray_2.4.4.10_arm64-v8a.apk": "ad599ff64f8724690defaa2a1b3ac01eec4ec1a1f580d778063ac945581d376a",
-    "v3ray_2.4.4.10_armeabi-v7a.apk": "43facd497f725ef9c72e432136a4d527e3da06899ef1a9834fd3e5aeedc251f5"
+    "v3ray_2.4.4.11_arm64-v8a.apk": "80858c8404c1b3e4f4197c0d04841082a7a3737e27c34743e2e1e8adfecab6b2",
+    "v3ray_2.4.4.11_armeabi-v7a.apk": "7ca305af452dc1931a70740304d193c8fcac02c69fe82487074c0e17d8edc2b0"
   },
   "history": [
     {
-      "version_name": "2.4.4.10",
-      "build_number": 10,
-      "published_at": "2026-12-10T14:48:58Z",
-      "notes": "- fix(glass): CircleShape is a val, not a class — drop the call parens\n- fix(glass): sample the start button through CircleShape, not a custom outline\n- fix(glass): drop lens() from the start button, it throws on a non-corner shape\n- feat(glass): refract the home start button as liquid glass\n- fix(nodes): 修复透传点双逗号\n- fix(nodes): 补齐透传点缺的逗号"
+      "version_name": "2.4.4.11",
+      "build_number": 11,
+      "published_at": "2026-12-10T15:21:10Z",
+      "notes": "- fix(glass): paint the start button sheen instead of sampling the backdrop\n- fix(glass): CircleShape is a val, not a class — drop the call parens\n- fix(glass): sample the start button through CircleShape, not a custom outline\n- fix(glass): drop lens() from the start button, it throws on a non-corner shape\n- feat(glass): refract the home start button as liquid glass\n- fix(nodes): waterfall 显示方式接入开关，相同 IP 探测去重复用"
     }
   ]
 }
